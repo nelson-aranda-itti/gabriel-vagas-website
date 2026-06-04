@@ -1,218 +1,127 @@
-Welcome to your new TanStack Start app! 
+# Sitio web — Gracias, Gabriel
 
-# Getting Started
+Sitio estático construido con [TanStack Start](https://tanstack.com/start), [React](https://react.dev/) y [Tailwind CSS](https://tailwindcss.com/). Se despliega en GitHub Pages.
 
-To run this application:
+## Requisitos previos
+
+- [Node.js](https://nodejs.org/) **22** o superior (la misma versión que usa el workflow de CI)
+- [npm](https://www.npmjs.com/) (incluido con Node.js)
+
+Comprueba las versiones instaladas:
+
+```bash
+node -v   # debe ser v22.x o superior
+npm -v
+```
+
+## Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/nelson-aranda-itti/gabriel-vagas-website.git
+cd gabriel-vagas-website
+```
+
+Si usas SSH y tienes configurado el acceso a GitHub:
+
+```bash
+git clone git@github.com:nelson-aranda-itti/gabriel-vagas-website.git
+cd gabriel-vagas-website
+```
+
+### 2. Instalar dependencias
 
 ```bash
 npm install
+```
+
+En entornos de CI o despliegue reproducible, usa:
+
+```bash
+npm ci
+```
+
+### 3. Ejecutar en modo desarrollo
+
+```bash
 npm run dev
 ```
 
-# Building For Production
+El servidor de desarrollo arranca en el puerto **3000**.
 
-To build this application for production:
+Por defecto la app usa la ruta base de GitHub Pages (`/gabriel-vargas-website/`). Abre:
+
+**http://localhost:3000/gabriel-vargas-website/**
+
+Para desarrollar en la raíz del sitio (más cómodo en local):
+
+```bash
+VITE_BASE_PATH=/ npm run dev
+```
+
+Luego abre **http://localhost:3000/**
+
+## Scripts disponibles
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo (puerto 3000) |
+| `npm run build` | Build de producción + preparación para GitHub Pages |
+| `npm run preview` | Vista previa del build local |
+| `npm run test` | Tests con [Vitest](https://vitest.dev/) |
+| `npm run lint` | Lint con [Biome](https://biomejs.dev/) |
+| `npm run format` | Formateo con Biome |
+| `npm run check` | Lint + format en un solo comando |
+
+## Build y vista previa local
+
+Generar el sitio para producción:
 
 ```bash
 npm run build
 ```
 
-## Testing
+La salida queda en `.output/public`.
 
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
-
-```bash
-npm run test
-```
-
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Uninstall the packages: `npm install @tailwindcss/vite tailwindcss -D`
-
-## Linting & Formatting
-
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
-
+Para previsualizar el build:
 
 ```bash
-npm run lint
-npm run format
-npm run check
+npm run preview
 ```
 
+Si el build usa la ruta de proyecto en GitHub Pages, abre la URL con el prefijo `/gabriel-vargas-website/` (o la que corresponda al nombre del repositorio).
 
-## Deploy with Nitro
-
-This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
+Build con ruta en la raíz (útil en local):
 
 ```bash
-npm run build
-node dist/server/index.mjs
+VITE_BASE_PATH=/ npm run build
+npm run preview
 ```
 
-The build output is a self-contained Node server. To deploy, push the `dist/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
+## Despliegue
 
-For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
+El despliegue a **GitHub Pages** se hace automáticamente al hacer push a la rama `main` (workflow en `.github/workflows/deploy.yml`).
 
+Para un build manual alineado con Pages:
 
-
-## Routing
-
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
+```bash
+GITHUB_REPOSITORY=tu-usuario/gabriel-vagas-website npm run build
 ```
 
-Then anywhere in your JSX you can use it like so:
+El artefacto publicable está en `.output/public`.
 
-```tsx
-<Link to="/about">About</Link>
-```
+## Estructura del proyecto
 
-This will create a link that will navigate to the `/about` route.
+- `src/routes/` — Rutas (TanStack Router, file-based routing)
+- `src/sections/` — Secciones del homenaje por persona
+- `src/styles.css` — Estilos globales y Tailwind
+- `vite.config.ts` — Configuración de Vite, base path y prerender
+- `scripts/prepare-github-pages.mjs` — Copia `index.html` a `404.html` y añade `.nojekyll` tras el build
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+## Tecnologías
 
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router)
+- [Vite](https://vite.dev/)
+- [Nitro](https://nitro.build/) (prerender / adaptador de build)
+- [Biome](https://biomejs.dev/) — lint y formato
