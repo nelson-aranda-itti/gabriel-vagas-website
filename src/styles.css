@@ -13,5 +13,63 @@ body,
 
 body {
   margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.section-content {
+  color: rgb(214 211 209);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.section-content > * + * {
+  margin-top: 1.5rem;
+}
+
+.section-content img,
+.section-content video,
+.section-content picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.section-content img,
+.section-content video {
+  max-height: min(70vh, 720px);
+  object-fit: contain;
+}
+
+.section-content figure {
+  margin: 2rem 0;
+}
+
+.section-content figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(168 162 158);
+  text-align: center;
+}
+
+.section-content .media-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-content .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.section-content .media-grid img,
+.section-content .media-grid video {
+  max-height: 360px;
 }
 
